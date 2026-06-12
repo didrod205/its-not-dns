@@ -1,0 +1,72 @@
+{
+  "name": "its-not-dns",
+  "version": "0.1.0",
+  "description": "\"It's not DNS. There's no way it's DNS. It was DNS.\" — the haiku, as a diagnostic. npx its-not-dns yoursite.com walks the blame chain (hosts file → resolvers → records → TCP → TLS → HTTP) and prints the verdict. Compares your system resolver against 1.1.1.1/8.8.8.8, catches expired certs, dead A records, redirect loops. No API key, no telemetry.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "its-not-dns": "./dist/cli.js",
+    "it-was-dns": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "example": "node dist/cli.js example.com",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dns",
+    "its-not-dns",
+    "it-was-dns",
+    "debugging",
+    "network",
+    "diagnostics",
+    "dig",
+    "resolver",
+    "tls",
+    "certificate",
+    "http",
+    "devops",
+    "sre",
+    "cli",
+    "troubleshooting"
+  ],
+  "author": "didrod205 (https://github.com/didrod205)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/didrod205/its-not-dns.git"
+  },
+  "bugs": {
+    "url": "https://github.com/didrod205/its-not-dns/issues"
+  },
+  "homepage": "https://github.com/didrod205/its-not-dns#readme",
+  "dependencies": {
+    "cac": "^6.7.14",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
